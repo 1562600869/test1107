@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史事件时间轴记忆练习</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>历史事件时间轴记忆练习</h1>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="practice">练习模式</button>
+                <button class="tab-btn" data-tab="timeline">时间轴</button>
+                <button class="tab-btn" data-tab="wrong">错题重练</button>
+                <button class="tab-btn" data-tab="stats">统计</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="practice" class="tab-content active">
+                <div class="settings">
+                    <label>
+                        选择题库：
+                        <select id="questionSet">
+                            <option value="all">全部</option>
+                            <option value="china">中国史</option>
+                            <option value="world">世界史</option>
+                        </select>
+                    </label>
+                    <button id="startBtn" class="btn-primary">开始练习</button>
+                </div>
+                <div id="practiceArea" class="practice-area hidden">
+                    <div class="progress">
+                        <span id="progressText">第 1 / 10 题</span>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-info">
+                            <span id="eventDynasty" class="dynasty-tag">朝代</span>
+                            <span id="eventCategory" class="category-tag">分类</span>
+                        </div>
+                        <h2 id="eventName">事件名称</h2>
+                        <div class="input-area">
+                            <input type="number" id="yearInput" placeholder="请输入年份" autofocus>
+                            <button id="submitBtn" class="btn-primary">提交答案</button>
+                        </div>
+                        <div id="resultArea" class="result-area hidden">
+                            <p id="resultText"></p>
+                            <p id="correctYear"></p>
+                        </div>
+                    </div>
+                    <div class="practice-actions">
+                        <button id="nextBtn" class="btn-secondary hidden">下一题</button>
+                        <button id="finishBtn" class="btn-secondary hidden">结束练习</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="timeline" class="tab-content">
+                <div class="timeline-controls">
+                    <label>
+                        显示范围：
+                        <select id="timelineFilter">
+                            <option value="all">全部答对事件</option>
+                            <option value="china">中国史</option>
+                            <option value="world">世界史</option>
+                        </select>
+                    </label>
+                    <button id="refreshTimeline" class="btn-secondary">刷新时间轴</button>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="timelineCanvas"></canvas>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="legend-color political"></span>政治</div>
+                    <div class="legend-item"><span class="legend-color economic"></span>经济</div>
+                    <div class="legend-item"><span class="legend-color cultural"></span>文化</div>
+                    <div class="legend-item"><span class="legend-color military"></span>军事</div>
+                    <div class="legend-item"><span class="legend-color diplomatic"></span>外交</div>
+                </div>
+            </div>
+
+            <div id="wrong" class="tab-content">
+                <div class="wrong-controls">
+                    <span id="wrongCount">错题数量：0</span>
+                    <button id="startWrongBtn" class="btn-primary">开始错题练习</button>
+                    <button id="clearWrongBtn" class="btn-danger">清空错题库</button>
+                </div>
+                <div id="wrongList" class="wrong-list"></div>
+                <div id="wrongPracticeArea" class="practice-area hidden">
+                    <div class="progress">
+                        <span id="wrongProgressText">第 1 / 5 题</span>
+                        <div class="progress-bar">
+                            <div id="wrongProgressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-info">
+                            <span id="wrongEventDynasty" class="dynasty-tag">朝代</span>
+                            <span id="wrongEventCategory" class="category-tag">分类</span>
+                        </div>
+                        <h2 id="wrongEventName">事件名称</h2>
+                        <div class="input-area">
+                            <input type="number" id="wrongYearInput" placeholder="请输入年份">
+                            <button id="wrongSubmitBtn" class="btn-primary">提交答案</button>
+                        </div>
+                        <div id="wrongResultArea" class="result-area hidden">
+                            <p id="wrongResultText"></p>
+                            <p id="wrongCorrectYear"></p>
+                        </div>
+                    </div>
+                    <div class="practice-actions">
+                        <button id="wrongNextBtn" class="btn-secondary hidden">下一题</button>
+                        <button id="wrongFinishBtn" class="btn-secondary hidden">结束练习</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stats" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>总答题数</h3>
+                        <p id="totalAnswered" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card correct">
+                        <h3>答对题数</h3>
+                        <p id="totalCorrect" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card wrong">
+                        <h3>答错题数</h3>
+                        <p id="totalWrong" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>总正确率</h3>
+                        <p id="overallRate" class="stat-number">0%</p>
+                    </div>
+                </div>
+                <div class="category-stats">
+                    <h3>分类正确率</h3>
+                    <div class="category-grid">
+                        <div class="category-item">
+                            <span class="category-label political">政治</span>
+                            <div class="category-bar">
+                                <div id="politicalBar" class="category-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="politicalRate" class="category-rate">0%</span>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-label economic">经济</span>
+                            <div class="category-bar">
+                                <div id="economicBar" class="category-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="economicRate" class="category-rate">0%</span>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-label cultural">文化</span>
+                            <div class="category-bar">
+                                <div id="culturalBar" class="category-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="culturalRate" class="category-rate">0%</span>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-label military">军事</span>
+                            <div class="category-bar">
+                                <div id="militaryBar" class="category-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="militaryRate" class="category-rate">0%</span>
+                        </div>
+                        <div class="category-item">
+                            <span class="category-label diplomatic">外交</span>
+                            <div class="category-bar">
+                                <div id="diplomaticBar" class="category-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="diplomaticRate" class="category-rate">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="reset-actions">
+                    <button id="resetStatsBtn" class="btn-danger">重置所有数据</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
